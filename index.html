@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T.E.A.A - نحول أفكارك إلى تطبيقات ناجحة</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(20px);
+        padding: 1rem 5%;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo {
+        width: 55px;
+        height: 55px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 1.6rem;
+        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
+        animation: logo-pulse 3s ease-in-out infinite;
+        position: relative;
+      }
+
+      .logo::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        filter: blur(10px);
+        opacity: 0.5;
+        z-index: -1;
+      }
+
+      @keyframes logo-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
+        }
+        50% {
+          transform: scale(1.08);
+          box-shadow: 0 12px 48px rgba(139, 92, 246, 0.6);
+        }
+      }
+
+      .company-name {
+        font-size: 1.6rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2.5rem;
+      }
+
+      nav a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+        transition: width 0.3s ease;
+        border-radius: 2px;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      nav a:hover {
+        color: #8b5cf6;
+      }
+
+      /* Language Switcher */
+      .lang-switcher {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.15) 0%,
+          rgba(99, 102, 241, 0.15) 100%
+        );
+        border: 2px solid rgba(139, 92, 246, 0.4);
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 700;
+        color: #a78bfa;
+      }
+
+      .lang-switcher:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.25) 0%,
+          rgba(99, 102, 241, 0.25) 100%
+        );
+        border-color: #8b5cf6;
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+      }
+
+      #langIcon {
+        font-size: 1.3rem;
+        animation: rotate-globe 3s linear infinite;
+      }
+
+      @keyframes rotate-globe {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(180deg);
+        }
+      }
+
+      #langText {
+        font-size: 1rem;
+      }
+
+      /* Hero Section - المفتاح الرئيسي للجذب */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 8rem 5% 4rem;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 1200px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.2) 0%,
+          rgba(99, 102, 241, 0.2) 100%
+        );
+        border: 2px solid rgba(139, 92, 246, 0.4);
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        margin-bottom: 2rem;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #a78bfa;
+        animation: badge-glow 2s ease-in-out infinite;
+      }
+
+      @keyframes badge-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+        }
+      }
+
+      .hero h1 {
+        font-size: 4.5rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #8b5cf6 50%,
+          #06b6d4 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: text-shimmer 3s ease-in-out infinite;
+      }
+
+      @keyframes text-shimmer {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.3);
+        }
+      }
+
+      .hero .highlight {
+        color: #8b5cf6;
+        display: block;
+        font-size: 5rem;
+        margin-top: 0.5rem;
+        text-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+      }
+
+      .hero .subtitle {
+        font-size: 1.8rem;
+        color: #94a3b8;
+        margin-bottom: 2rem;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+
+      .hero .value-prop {
+        font-size: 1.3rem;
+        color: #cbd5e1;
+        max-width: 800px;
+        margin: 0 auto 3rem;
+        line-height: 1.9;
+        font-weight: 400;
+      }
+
+      /* CTA Buttons */
+      .cta-container {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 4rem;
+      }
+
+      .cta-primary {
+        padding: 1.3rem 3rem;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        transition: all 0.4s ease;
+        box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+      }
+
+      .cta-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .cta-primary:hover::before {
+        left: 100%;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 60px rgba(139, 92, 246, 0.6);
+      }
+
+      .cta-secondary {
+        padding: 1.3rem 3rem;
+        background: transparent;
+        color: #8b5cf6;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        border: 2px solid #8b5cf6;
+        transition: all 0.4s ease;
+      }
+
+      .cta-secondary:hover {
+        background: rgba(139, 92, 246, 0.1);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3);
+      }
+
+      /* Trust Indicators */
+      .trust-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+        margin-top: 3rem;
+      }
+
+      .trust-item {
+        text-align: center;
+      }
+
+      .trust-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .trust-label {
+        color: #94a3b8;
+        font-size: 1rem;
+        margin-top: 0.5rem;
+      }
+
+      /* Idea to Reality Section - جذب الانتباه */
+      .transformation {
+        padding: 8rem 5%;
+        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .transformation-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .section-badge {
+        display: inline-block;
+        background: rgba(139, 92, 246, 0.15);
+        color: #a78bfa;
+        padding: 0.6rem 1.5rem;
+        border-radius: 30px;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+      }
+
+      .section-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-subtitle {
+        color: #94a3b8;
+        font-size: 1.3rem;
+        margin-bottom: 4rem;
+        line-height: 1.7;
+      }
+
+      /* Process Steps */
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+
+      .step {
+        position: relative;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 900;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        animation: step-bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes step-bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .step:nth-child(2) .step-number {
+        animation-delay: 0.3s;
+      }
+
+      .step:nth-child(3) .step-number {
+        animation-delay: 0.6s;
+      }
+
+      .step:nth-child(4) .step-number {
+        animation-delay: 0.9s;
+      }
+
+      .step h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #e2e8f0;
+      }
+
+      .step p {
+        color: #94a3b8;
+        line-height: 1.7;
+      }
+
+      /* Visual Demo Section */
+      .visual-demo {
+        padding: 6rem 5%;
+        background: rgba(139, 92, 246, 0.03);
+      }
+
+      .demo-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .demo-visual {
+        position: relative;
+        height: 500px;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1) 0%,
+          rgba(99, 102, 241, 0.1) 100%
+        );
+        border-radius: 30px;
+        border: 2px solid rgba(139, 92, 246, 0.3);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .idea-icon {
+        font-size: 8rem;
+        animation: idea-transform 4s ease-in-out infinite;
+      }
+
+      @keyframes idea-transform {
+        0%,
+        100% {
+          transform: rotate(0deg) scale(1);
+          opacity: 1;
+        }
+        25% {
+          transform: rotate(-10deg) scale(1.1);
+          opacity: 0.8;
+        }
+        50% {
+          transform: rotate(0deg) scale(0.9);
+          opacity: 0.6;
+        }
+        75% {
+          transform: rotate(10deg) scale(1.1);
+          opacity: 0.8;
+        }
+      }
+
+      .arrow-transform {
+        font-size: 4rem;
+        animation: arrow-move 2s ease-in-out infinite;
+        margin: 0 2rem;
+      }
+
+      @keyframes arrow-move {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(20px);
+        }
+      }
+
+      .demo-text h2 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .demo-text p {
+        font-size: 1.2rem;
+        color: #94a3b8;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-list {
+        list-style: none;
+        margin: 2rem 0;
+      }
+
+      .feature-list li {
+        padding: 1rem 0;
+        color: #cbd5e1;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .feature-list li::before {
+        content: "✓";
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 6rem 5%;
+        background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .service-card {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.05) 0%,
+          rgba(99, 102, 241, 0.05) 100%
+        );
+        border: 2px solid rgba(139, 92, 246, 0.2);
+        border-radius: 25px;
+        padding: 2.5rem;
+        transition: all 0.5s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(139, 92, 246, 0.1),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .service-card:hover::before {
+        left: 100%;
+      }
+
+      .service-card:hover {
+        transform: translateY(-15px);
+        border-color: #8b5cf6;
+        box-shadow: 0 25px 60px rgba(139, 92, 246, 0.3);
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1) 0%,
+          rgba(99, 102, 241, 0.1) 100%
+        );
+      }
+
+      .service-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        display: block;
+        filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+      }
+
+      .service-card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        color: #e2e8f0;
+        font-weight: 700;
+      }
+
+      .service-card p {
+        color: #94a3b8;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+      }
+
+      .tech-badge {
+        background: rgba(139, 92, 246, 0.15);
+        border: 1px solid rgba(139, 92, 246, 0.4);
+        padding: 0.5rem 1.2rem;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        color: #a78bfa;
+        transition: all 0.3s ease;
+      }
+
+      .tech-badge:hover {
+        background: rgba(139, 92, 246, 0.25);
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+      }
+
+      /* Testimonial Section */
+      .testimonials {
+        padding: 6rem 5%;
+        background: rgba(139, 92, 246, 0.03);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .testimonial-card {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.08) 0%,
+          rgba(99, 102, 241, 0.08) 100%
+        );
+        border: 2px solid rgba(139, 92, 246, 0.2);
+        border-radius: 25px;
+        padding: 2.5rem;
+        text-align: center;
+        transition: all 0.4s ease;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-10px);
+        border-color: #8b5cf6;
+        box-shadow: 0 20px 50px rgba(139, 92, 246, 0.3);
+      }
+
+      .testimonial-image {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1.5rem;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #8b5cf6;
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      }
+
+      .testimonial-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .testimonial-text {
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+        min-height: 120px;
+      }
+
+      .testimonial-rating {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      .testimonial-author {
+        color: #8b5cf6;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 6rem 5%;
+        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      }
+
+      .contact-content {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .contact-item {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.08) 0%,
+          rgba(99, 102, 241, 0.08) 100%
+        );
+        border: 2px solid rgba(139, 92, 246, 0.3);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.4s ease;
+      }
+
+      .contact-item:hover {
+        transform: translateY(-10px);
+        border-color: #8b5cf6;
+        box-shadow: 0 20px 50px rgba(139, 92, 246, 0.3);
+      }
+
+      .contact-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .contact-item a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+        font-weight: 600;
+      }
+
+      .contact-item:hover a {
+        color: #8b5cf6;
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(15, 23, 42, 0.95);
+        padding: 4rem 5% 2rem;
+        border-top: 2px solid rgba(139, 92, 246, 0.2);
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+      }
+
+      .footer-section h3 {
+        color: #8b5cf6;
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #94a3b8;
+        line-height: 1.9;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 0.8rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .footer-section a:hover {
+        color: #8b5cf6;
+        padding-right: 5px;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(139, 92, 246, 0.2);
+        color: #94a3b8;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .social-links a {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.15) 0%,
+          rgba(99, 102, 241, 0.15) 100%
+        );
+        border: 2px solid rgba(139, 92, 246, 0.4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        font-weight: 700;
+        color: #a78bfa;
+      }
+
+      .social-links a:hover {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        color: #fff;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .lang-switcher {
+          padding: 0.6rem 1.2rem;
+          font-size: 0.9rem;
+        }
+
+        #langIcon {
+          font-size: 1.1rem;
+        }
+
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+
+        .hero .highlight {
+          font-size: 3.2rem;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+        }
+
+        .demo-container {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-container {
+          flex-direction: column;
+        }
+
+        .trust-indicators {
+          gap: 1.5rem;
+        }
+
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 1200px) and (min-width: 769px) {
+        .testimonials-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Scroll Progress Bar */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #8b5cf6 0%, #06b6d4 100%);
+        z-index: 9999;
+        transition: width 0.1s ease;
+      } /* Scroll to Top Button */
+      .scroll-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        z-index: 1000;
+        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .scroll-to-top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .scroll-to-top:hover {
+        transform: translateY(-5px) scale(1.1);
+        box-shadow: 0 12px 48px rgba(139, 92, 246, 0.6);
+      }
+
+      .scroll-to-top::before {
+        content: "↑";
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 900;
+      }
+
+      @media (max-width: 768px) {
+        .scroll-to-top {
+          width: 50px;
+          height: 50px;
+          bottom: 20px;
+          left: 20px;
+        }
+
+        .scroll-to-top::before {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop"></div>
+    <!-- Header -->
+    <header>
+      <div class="nav-container" dir="ltr">
+        <div class="logo-section">
+          <div class="logo">T</div>
+          <div class="company-name">T.E.A.A</div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#transformation">التحول الرقمي</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switcher" onclick="toggleLanguage()">
+          <span id="langIcon">🌐</span>
+          <span id="langText">EN</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✨ 20+ سنة من الخبرة والإبداع</div>
+        <h1>
+          تحويل أفكارك إلى
+          <span class="highlight">واقع افتراضي</span>
+        </h1>
+        <p class="subtitle">
+          T.E.A.A - Turning Every Creative Idea into an App
+        </p>
+        <p class="value-prop">
+          لديك فكرة؟ نحن نحولها إلى تطبيق ناجح! من التصميم إلى البرمجة إلى
+          النشر، نرافقك في كل خطوة حتى تصبح فكرتك منتجًا حقيقيًا يستخدمه آلاف
+          العملاء
+        </p>
+
+        <div class="cta-container">
+          <a href="#contact" class="cta-primary">🚀 ابدأ مشروعك الآن</a>
+          <a href="#transformation" class="cta-secondary">📖 اكتشف كيف نعمل</a>
+        </div>
+
+        <div class="trust-indicators">
+          <div class="trust-item">
+            <div class="trust-number">500+</div>
+            <div class="trust-label">مشروع منجز</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-number">100%</div>
+            <div class="trust-label">رضا العملاء</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-number">20+</div>
+            <div class="trust-label">سنة خبرة</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-number">24/7</div>
+            <div class="trust-label">دعم مستمر</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transformation Section -->
+    <section id="transformation" class="transformation">
+      <div class="transformation-content">
+        <span class="section-badge">💡 من الفكرة إلى التطبيق</span>
+        <h2 class="section-title">كيف تحويل أفكارك إلى واقع؟</h2>
+        <p class="section-subtitle">
+          نتبع منهجية احترافية مجربة لضمان نجاح مشروعك من البداية حتى النهاية
+        </p>
+
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>🎯 نستمع لفكرتك</h3>
+            <p>
+              نجتمع معك لفهم رؤيتك وأهدافك بالتفصيل، ونقدم استشارة مجانية لتطوير
+              الفكرة
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>📐 نصمم الحل</h3>
+            <p>
+              فريقنا يحول فكرتك إلى تصميم احترافي وخطة تقنية واضحة قابلة للتنفيذ
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>⚡ نطور التطبيق</h3>
+            <p>
+              نبرمج التطبيق باستخدام أحدث التقنيات مع اختبارات مستمرة لضمان
+              الجودة
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>🚀 نطلق ونساند</h3>
+            <p>نطلق تطبيقك للعالم ونستمر في دعمك وتحديثه لضمان نجاحه المستمر</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Demo Section -->
+    <section class="visual-demo">
+      <div class="demo-container">
+        <div class="demo-visual">
+          <div
+            style="display: flex; align-items: center; justify-content: center"
+          >
+            <span class="idea-icon">💡</span>
+            <span class="arrow-transform">↔</span>
+            <span class="idea-icon">📱</span>
+          </div>
+        </div>
+        <div class="demo-text">
+          <h2>فكرتك البسيطة = تطبيق احترافي</h2>
+          <p>
+            لا تقلق إذا كانت فكرتك ما زالت في مراحلها الأولى، نحن هنا لنساعدك في
+            تطويرها وتحويلها إلى منتج رقمي متكامل
+          </p>
+
+          <ul class="feature-list">
+            <li>نفهم احتياجاتك ونترجمها إلى ميزات عملية</li>
+            <li>نختار التقنيات المناسبة لمشروعك</li>
+            <li>نضمن قابلية التوسع والتطوير المستقبلي</li>
+            <li>نوفر لك تطبيقًا جاهزًا للإطلاق</li>
+          </ul>
+
+          <a
+            href="#contact"
+            class="cta-primary"
+            style="display: inline-block; margin-top: 2rem"
+            >احجز استشارة مجانية</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <div style="text-align: center; margin-bottom: 4rem">
+        <span class="section-badge">⚡ خدماتنا المتكاملة</span>
+        <h2 class="section-title">نبني لك كل ما تحتاجه</h2>
+        <p class="section-subtitle">حلول شاملة من التصميم إلى الإطلاق</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">📱</span>
+          <h3>تطبيقات الموبايل</h3>
+          <p>
+            نطور تطبيقات أندرويد وiOS احترافية بواجهات عصرية وأداء سريع يحبه
+            المستخدمون
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">React Native</span>
+            <span class="tech-badge">Android Studio</span>
+            <span class="tech-badge">Java/Kotlin</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🌐</span>
+          <h3>مواقع الويب</h3>
+          <p>
+            نبني مواقع إلكترونية ديناميكية وسريعة تعمل بكفاءة على جميع الأجهزة
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">Laravel</span>
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">PHP</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🤖</span>
+          <h3>الذكاء الاصطناعي</h3>
+          <p>
+            ندمج تقنيات AI المتقدمة في تطبيقك لتحليل الصور والنصوص بدقة عالية
+          </p>
+          <div class="tech-stack">
+            <span class="tech-badge">Machine Learning</span>
+            <span class="tech-badge">Computer Vision</span>
+            <span class="tech-badge">NLP</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🔗</span>
+          <h3>API & الربط</h3>
+          <p>نربط تطبيقك بأي خدمة خارجية ونوفر APIs قوية وآمنة</p>
+          <div class="tech-stack">
+            <span class="tech-badge">REST API</span>
+            <span class="tech-badge">GraphQL</span>
+            <span class="tech-badge">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">☁️</span>
+          <h3>الاستضافة والنشر</h3>
+          <p>نستضيف مشروعك على خوادم سريعة وآمنة ونتابع أداءه باستمرار</p>
+          <div class="tech-stack">
+            <span class="tech-badge">cPanel</span>
+            <span class="tech-badge">AWS</span>
+            <span class="tech-badge">Cloud Services</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🗄️</span>
+          <h3>قواعد البيانات</h3>
+          <p>خبرة واسعة في تصميم وإدارة قواعد بيانات قوية وقابلة للتوسع</p>
+          <div class="tech-stack">
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">PostgreSQL</span>
+            <span class="tech-badge">MongoDB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div style="text-align: center; margin-bottom: 3rem">
+        <span class="section-badge">💬 ماذا يقول عملاؤنا</span>
+        <h2 class="section-title">قصص نجاح حقيقية</h2>
+        <p class="section-subtitle">عملاء راضون عن جودة عملنا واحترافيتنا</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop"
+              alt="أحمد"
+            />
+          </div>
+          <p class="testimonial-text">
+            "كانت لدي فكرة بسيطة لتطبيق توصيل، والفريق حولها إلى تطبيق متكامل مع
+            نظام دفع وتتبع GPS. الآن لدي أكثر من 10,000 مستخدم نشط!"
+          </p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-author">أحمد المنصوري - صاحب تطبيق توصيل</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop"
+              alt="فاطمة"
+            />
+          </div>
+          <p class="testimonial-text">
+            "أفضل فريق عملت معه! طوروا لي متجرًا إلكترونيًا احترافيًا بالكامل مع
+            لوحة تحكم سهلة. المبيعات زادت 300% في أول شهرين!"
+          </p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-author">
+            فاطمة الزهراء - صاحبة متجر إلكتروني
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop"
+              alt="يوسف"
+            />
+          </div>
+          <p class="testimonial-text">
+            "تطبيق الحجوزات الذي طوروه لمطعمي غير حياتي! واجهة سهلة للعملاء
+            ولوحة تحكم ممتازة. الدعم الفني دائمًا متوفر ومتعاون."
+          </p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-author">يوسف الإدريسي - مالك مطعم</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop"
+              alt="سارة"
+            />
+          </div>
+          <p class="testimonial-text">
+            "نظام إدارة المدرسة الذي صمموه لنا وفر علينا ساعات من العمل اليدوي.
+            كل شيء أصبح إلكترونيًا ومنظمًا. شكرًا للفريق المبدع!"
+          </p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-author">سارة بنعلي - مديرة مدرسة</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop"
+              alt="كريم"
+            />
+          </div>
+          <p class="testimonial-text">
+            "تطبيق اللياقة البدنية الخاص بي أصبح حقيقة بفضلهم! ميزات الذكاء
+            الاصطناعي لتحليل التمارين كانت فوق التوقعات. فريق محترف جدًا."
+          </p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-author">كريم الشرقاوي - مدرب رياضي</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop"
+              alt="نادية"
+            />
+          </div>
+          <p class="testimonial-text">
+            "موقع عيادتي الطبية أصبح عصريًا وسهل الاستخدام. نظام الحجز
+            الإلكتروني خفف الضغط على الاستقبال بشكل كبير. ممتنة جدًا!"
+          </p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-author">د. نادية الكتاني - طبيبة أسنان</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="contact-content">
+        <span class="section-badge">📞 تواصل معنا</span>
+        <h2 class="section-title">جاهزون لتحويل فكرتك لواقع</h2>
+        <p class="section-subtitle">
+          تواصل معنا الآن واحصل على استشارة مجانية لمشروعك
+        </p>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <a href="mailto:dev25amine@gmail.com">dev25amine@gmail.com</a>
+          </div>
+          <div class="contact-item" dir="ltr">
+            <span class="contact-icon">📱</span>
+            <a href="tel:+212715072766">+212 715072766</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🌍</span>
+            <span style="color: #cbd5e1; font-weight: 600"
+              >Casablanca, Morocco</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>T.E.A.A</h3>
+          <p>نحول كل فكرة إبداعية إلى تطبيق احترافي</p>
+          <p style="margin-top: 1.5rem; color: #8b5cf6; font-weight: 600">
+            20+ سنة خبرة في التطوير
+          </p>
+          <div class="social-links">
+            <a href="#" title="Facebook">F</a>
+            <a href="#" title="Twitter">T</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="GitHub">G</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>خدماتنا</h3>
+          <a href="#services" onclick="scrollToSection(event, '#services')"
+            >تطبيقات الموبايل</a
+          >
+          <a href="#services" onclick="scrollToSection(event, '#services')"
+            >تطوير المواقع</a
+          >
+          <a href="#services" onclick="scrollToSection(event, '#services')"
+            >الذكاء الاصطناعي</a
+          >
+          <a href="#services" onclick="scrollToSection(event, '#services')"
+            >API و الاستضافة</a
+          >
+        </div>
+
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="#home" onclick="scrollToSection(event, '#home')">الرئيسية</a>
+          <a
+            href="#transformation"
+            onclick="scrollToSection(event, '#transformation')"
+            >كيف نعمل</a
+          >
+          <a href="#services" onclick="scrollToSection(event, '#services')"
+            >خدماتنا</a
+          >
+          <a href="#contact" onclick="scrollToSection(event, '#contact')"
+            >تواصل معنا</a
+          >
+        </div>
+
+        <div class="footer-section">
+          <h3>التقنيات</h3>
+          <p>Laravel • React • React Native</p>
+          <p>Android Studio • AI/ML</p>
+          <p>MySQL • PostgreSQL • MongoDB</p>
+          <p>AWS • cPanel • Cloud Hosting</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 T.E.A.A - جميع الحقوق محفوظة | تحويل أفكارك إلى واقع رقمي
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Language Toggle
+      let currentLang = "ar";
+
+      const translations = {
+        ar: {
+          // Navigation
+          nav1: "الرئيسية",
+          nav2: "التحول الرقمي",
+          nav3: "خدماتنا",
+          nav4: "تواصل معنا",
+
+          // Hero Section
+          badge: "✨ 20+ سنة من الخبرة والإبداع",
+          heroTitle1: "تحويل أفكارك إلى",
+          heroTitle2: "واقع افتراضي",
+          subtitle: "T.E.A.A - Turning Every Creative Idea into an App",
+          heroPara:
+            "لديك فكرة؟ نحن نحولها إلى تطبيق ناجح! من التصميم إلى البرمجة إلى النشر، نرافقك في كل خطوة حتى تصبح فكرتك منتجًا حقيقيًا يستخدمه آلاف العملاء",
+          ctaPrimary: "🚀 ابدأ مشروعك الآن",
+          ctaSecondary: "📖 اكتشف كيف نعمل",
+
+          // Trust
+          trust1: "مشروع منجز",
+          trust2: "رضا العملاء",
+          trust3: "سنة خبرة",
+          trust4: "دعم مستمر",
+
+          // Transformation
+          transBadge: "💡 من الفكرة إلى التطبيق",
+          transTitle: "كيف تحويل أفكارك إلى واقع؟",
+          transSub:
+            "نتبع منهجية احترافية مجربة لضمان نجاح مشروعك من البداية حتى النهاية",
+          step1Title: "🎯 نستمع لفكرتك",
+          step1Text:
+            "نجتمع معك لفهم رؤيتك وأهدافك بالتفصيل، ونقدم استشارة مجانية لتطوير الفكرة",
+          step2Title: "📐 نصمم الحل",
+          step2Text:
+            "فريقنا يحول فكرتك إلى تصميم احترافي وخطة تقنية واضحة قابلة للتنفيذ",
+          step3Title: "⚡ نطور التطبيق",
+          step3Text:
+            "نبرمج التطبيق باستخدام أحدث التقنيات مع اختبارات مستمرة لضمان الجودة",
+          step4Title: "🚀 نطلق ونساند",
+          step4Text:
+            "نطلق تطبيقك للعالم ونستمر في دعمك وتحديثه لضمان نجاحه المستمر",
+
+          // Visual Demo
+          demoTitle: "فكرتك البسيطة = تطبيق احترافي",
+          demoPara:
+            "لا تقلق إذا كانت فكرتك ما زالت في مراحلها الأولى، نحن هنا لنساعدك في تطويرها وتحويلها إلى منتج رقمي متكامل",
+          feature1: "نفهم احتياجاتك ونترجمها إلى ميزات عملية",
+          feature2: "نختار التقنيات المناسبة لمشروعك",
+          feature3: "نضمن قابلية التوسع والتطوير المستقبلي",
+          feature4: "نوفر لك تطبيقًا جاهزًا للإطلاق",
+          demoCta: "احجز استشارة مجانية",
+
+          // Services
+          servicesBadge: "⚡ خدماتنا المتكاملة",
+          servicesTitle: "نبني لك كل ما تحتاجه",
+          servicesSub: "حلول شاملة من التصميم إلى الإطلاق",
+          service1Title: "📱 تطبيقات الموبايل",
+          service1Text:
+            "نطور تطبيقات أندرويد وiOS احترافية بواجهات عصرية وأداء سريع يحبه المستخدمون",
+          service2Title: "🌐 مواقع الويب",
+          service2Text:
+            "نبني مواقع إلكترونية ديناميكية وسريعة تعمل بكفاءة على جميع الأجهزة",
+          service3Title: "🤖 الذكاء الاصطناعي",
+          service3Text:
+            "ندمج تقنيات AI المتقدمة في تطبيقك لتحليل الصور والنصوص بدقة عالية",
+          service4Title: "🔗 API و الربط",
+          service4Text: "نربط تطبيقك بأي خدمة خارجية ونوفر APIs قوية وآمنة",
+          service5Title: "☁️ الاستضافة والنشر",
+          service5Text:
+            "نستضيف مشروعك على خوادم سريعة وآمنة ونتابع أداءه باستمرار",
+          service6Title: "🗄️ قواعد البيانات",
+          service6Text:
+            "خبرة واسعة في تصميم وإدارة قواعد بيانات قوية وقابلة للتوسع",
+
+          // Testimonials
+          testBadge: "💬 ماذا يقول عملاؤنا",
+          testTitle: "قصص نجاح حقيقية",
+          testSub: "عملاء راضون عن جودة عملنا واحترافيتنا",
+          test1Text:
+            "كانت لدي فكرة بسيطة لتطبيق توصيل، والفريق حولها إلى تطبيق متكامل مع نظام دفع وتتبع GPS. الآن لدي أكثر من 10,000 مستخدم نشط!",
+          test1Author: "أحمد المنصوري - صاحب تطبيق توصيل",
+          test2Text:
+            "أفضل فريق عملت معه! طوروا لي متجرًا إلكترونيًا احترافيًا بالكامل مع لوحة تحكم سهلة. المبيعات زادت 300% في أول شهرين!",
+          test2Author: "فاطمة الزهراء - صاحبة متجر إلكتروني",
+          test3Text:
+            "تطبيق الحجوزات الذي طوروه لمطعمي غير حياتي! واجهة سهلة للعملاء ولوحة تحكم ممتازة. الدعم الفني دائمًا متوفر ومتعاون.",
+          test3Author: "يوسف الإدريسي - مالك مطعم",
+          test4Text:
+            "نظام إدارة المدرسة الذي صمموه لنا وفر علينا ساعات من العمل اليدوي. كل شيء أصبح إلكترونيًا ومنظمًا. شكرًا للفريق المبدع!",
+          test4Author: "سارة بنعلي - مديرة مدرسة",
+          test5Text:
+            "تطبيق اللياقة البدنية الخاص بي أصبح حقيقة بفضلهم! ميزات الذكاء الاصطناعي لتحليل التمارين كانت فوق التوقعات. فريق محترف جدًا.",
+          test5Author: "كريم الشرقاوي - مدرب رياضي",
+          test6Text:
+            "موقع عيادتي الطبية أصبح عصريًا وسهل الاستخدام. نظام الحجز الإلكتروني خفف الضغط على الاستقبال بشكل كبير. ممتنة جدًا!",
+          test6Author: "د. نادية الكتاني - طبيبة أسنان",
+
+          // Contact
+          contactBadge: "📞 تواصل معنا",
+          contactTitle: "جاهزون لتحويل فكرتك لواقع",
+          contactSub: "تواصل معنا الآن واحصل على استشارة مجانية لمشروعك",
+
+          // Footer
+          footerDesc: "نحول كل فكرة إبداعية إلى تطبيق احترافي",
+          footerExp: "20+ سنة خبرة في التطوير",
+          footerServices: "خدماتنا",
+          footerService1: "تطبيقات الموبايل",
+          footerService2: "تطوير المواقع",
+          footerService3: "الذكاء الاصطناعي",
+          footerService4: "API و الاستضافة",
+          footerLinks: "روابط سريعة",
+          footerLink1: "الرئيسية",
+          footerLink2: "كيف نعمل",
+          footerLink3: "خدماتنا",
+          footerLink4: "تواصل معنا",
+          footerTech: "التقنيات",
+          footerCopy:
+            "© 2025 T.E.A.A - جميع الحقوق محفوظة | نحول أفكارك إلى واقع رقمي",
+        },
+        en: {
+          // Navigation
+          nav1: "Home",
+          nav2: "How It Works",
+          nav3: "Services",
+          nav4: "Contact",
+
+          // Hero Section
+          badge: "✨ 20+ Years of Experience & Innovation",
+          heroTitle1: "We Turn Your Ideas Into",
+          heroTitle2: "Real Apps",
+          subtitle: "T.E.A.A - Turning Every Creative Idea into an App",
+          heroPara:
+            "Have an idea? We turn it into a successful app! From design to development to launch, we accompany you every step until your idea becomes a real product used by thousands of customers",
+          ctaPrimary: "🚀 Start Your Project Now",
+          ctaSecondary: "📖 Discover How We Work",
+
+          // Trust
+          trust1: "Projects Completed",
+          trust2: "Client Satisfaction",
+          trust3: "Years Experience",
+          trust4: "24/7 Support",
+
+          // Transformation
+          transBadge: "💡 From Idea to App",
+          transTitle: "How Do We Turn Your Ideas Into Reality?",
+          transSub:
+            "We follow a proven professional methodology to ensure your project succeeds from start to finish",
+          step1Title: "🎯 We Listen to Your Idea",
+          step1Text:
+            "We meet with you to understand your vision and goals in detail, offering free consultation to develop the idea",
+          step2Title: "📐 We Design the Solution",
+          step2Text:
+            "Our team transforms your idea into professional design and clear technical plan ready for execution",
+          step3Title: "⚡ We Develop the App",
+          step3Text:
+            "We code the app using latest technologies with continuous testing to ensure quality",
+          step4Title: "🚀 We Launch & Support",
+          step4Text:
+            "We launch your app to the world and continue supporting and updating it to ensure its ongoing success",
+
+          // Visual Demo
+          demoTitle: "Your Simple Idea = Professional App",
+          demoPara:
+            "Don't worry if your idea is still in early stages, we're here to help you develop it and turn it into a complete digital product",
+          feature1:
+            "We understand your needs and translate them into practical features",
+          feature2: "We choose the right technologies for your project",
+          feature3: "We ensure scalability and future development",
+          feature4: "We provide you with a ready-to-launch app",
+          demoCta: "Book Free Consultation",
+
+          // Services
+          servicesBadge: "⚡ Our Integrated Services",
+          servicesTitle: "We Build Everything You Need",
+          servicesSub: "Complete solutions from design to launch",
+          service1Title: "📱 Mobile Apps",
+          service1Text:
+            "We develop professional Android & iOS apps with modern interfaces and fast performance users love",
+          service2Title: "🌐 Web Development",
+          service2Text:
+            "We build dynamic and fast websites that work efficiently on all devices",
+          service3Title: "🤖 Artificial Intelligence",
+          service3Text:
+            "We integrate advanced AI technologies into your app for high-accuracy image and text analysis",
+          service4Title: "🔗 API & Integration",
+          service4Text:
+            "We connect your app with any external service and provide powerful, secure APIs",
+          service5Title: "☁️ Hosting & Deployment",
+          service5Text:
+            "We host your project on fast, secure servers and monitor its performance continuously",
+          service6Title: "🗄️ Database Management",
+          service6Text:
+            "Extensive experience in designing and managing robust, scalable databases",
+
+          // Testimonials
+          testBadge: "💬 What Our Clients Say",
+          testTitle: "Real Success Stories",
+          testSub:
+            "Satisfied clients with our quality work and professionalism",
+          test1Text:
+            "I had a simple idea for a delivery app, and the team turned it into a complete app with payment system and GPS tracking. Now I have over 10,000 active users!",
+          test1Author: "Ahmed Al-Mansouri - Delivery App Owner",
+          test2Text:
+            "Best team I've worked with! They developed a fully professional e-commerce store with an easy control panel. Sales increased 300% in the first two months!",
+          test2Author: "Fatima Zahra - E-commerce Store Owner",
+          test3Text:
+            "The booking app they developed for my restaurant changed my life! Easy interface for customers and excellent control panel. Technical support is always available and cooperative.",
+          test3Author: "Youssef El Idrissi - Restaurant Owner",
+          test4Text:
+            "The school management system they designed saved us hours of manual work. Everything became electronic and organized. Thanks to the creative team!",
+          test4Author: "Sarah Benali - School Principal",
+          test5Text:
+            "My fitness app became reality thanks to them! AI features for exercise analysis exceeded expectations. Very professional team.",
+          test5Author: "Karim Cherkaoui - Sports Trainer",
+          test6Text:
+            "My clinic's website became modern and easy to use. The electronic booking system greatly relieved reception pressure. Very grateful!",
+          test6Author: "Dr. Nadia Kettani - Dentist",
+
+          // Contact
+          contactBadge: "📞 Contact Us",
+          contactTitle: "Ready to Turn Your Idea Into Reality",
+          contactSub:
+            "Contact us now and get free consultation for your project",
+
+          // Footer
+          footerDesc: "We turn every creative idea into a professional app",
+          footerExp: "20+ years of development experience",
+          footerServices: "Our Services",
+          footerService1: "Mobile Apps",
+          footerService2: "Web Development",
+          footerService3: "Artificial Intelligence",
+          footerService4: "API & Hosting",
+          footerLinks: "Quick Links",
+          footerLink1: "Home",
+          footerLink2: "How We Work",
+          footerLink3: "Our Services",
+          footerLink4: "Contact Us",
+          footerTech: "Technologies",
+          footerCopy:
+            "© 2025 T.E.A.A - All Rights Reserved | We Turn Your Ideas Into Digital Reality",
+        },
+      };
+
+      function toggleLanguage() {
+        currentLang = currentLang === "ar" ? "en" : "ar";
+        const html = document.documentElement;
+        const langText = document.getElementById("langText");
+
+        if (currentLang === "en") {
+          html.setAttribute("lang", "en");
+          html.setAttribute("dir", "ltr");
+          langText.textContent = "AR";
+          updateContent("en");
+        } else {
+          html.setAttribute("lang", "ar");
+          html.setAttribute("dir", "rtl");
+          langText.textContent = "EN";
+          updateContent("ar");
+        }
+      }
+
+      function updateContent(lang) {
+        const t = translations[lang];
+
+        // Update navigation
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks[0].textContent = t.nav1;
+        navLinks[1].textContent = t.nav2;
+        navLinks[2].textContent = t.nav3;
+        navLinks[3].textContent = t.nav4;
+
+        // Update hero section
+        document.querySelector(".hero-badge").textContent = t.badge;
+        document.querySelector(
+          ".hero h1"
+        ).innerHTML = `${t.heroTitle1}<br><span class="highlight">${t.heroTitle2}</span>`;
+        document.querySelector(".hero .subtitle").textContent = t.subtitle;
+        document.querySelector(".hero .value-prop").textContent = t.heroPara;
+        document.querySelectorAll(".cta-primary")[0].textContent = t.ctaPrimary;
+        document.querySelector(".cta-secondary").textContent = t.ctaSecondary;
+
+        // Update trust indicators
+        const trustLabels = document.querySelectorAll(".trust-label");
+        trustLabels[0].textContent = t.trust1;
+        trustLabels[1].textContent = t.trust2;
+        trustLabels[2].textContent = t.trust3;
+        trustLabels[3].textContent = t.trust4;
+
+        // Update transformation section
+        document.querySelectorAll(".section-badge")[0].textContent =
+          t.transBadge;
+        document.querySelectorAll(".section-title")[0].textContent =
+          t.transTitle;
+        document.querySelectorAll(".section-subtitle")[0].textContent =
+          t.transSub;
+
+        const steps = document.querySelectorAll(".step h3");
+        const stepTexts = document.querySelectorAll(".step p");
+        steps[0].textContent = t.step1Title;
+        stepTexts[0].textContent = t.step1Text;
+        steps[1].textContent = t.step2Title;
+        stepTexts[1].textContent = t.step2Text;
+        steps[2].textContent = t.step3Title;
+        stepTexts[2].textContent = t.step3Text;
+        steps[3].textContent = t.step4Title;
+        stepTexts[3].textContent = t.step4Text;
+
+        // Update demo section
+        document.querySelector(".demo-text h2").textContent = t.demoTitle;
+        document.querySelector(".demo-text p").textContent = t.demoPara;
+
+        const features = document.querySelectorAll(".feature-list li");
+        features[0].textContent = t.feature1;
+        features[1].textContent = t.feature2;
+        features[2].textContent = t.feature3;
+        features[3].textContent = t.feature4;
+
+        document.querySelectorAll(".cta-primary")[1].textContent = t.demoCta;
+
+        // Update services section
+        document.querySelectorAll(".section-badge")[1].textContent =
+          t.servicesBadge;
+        document.querySelectorAll(".section-title")[1].textContent =
+          t.servicesTitle;
+        document.querySelectorAll(".section-subtitle")[1].textContent =
+          t.servicesSub;
+
+        const serviceTitles = document.querySelectorAll(".service-card h3");
+        const serviceTexts = document.querySelectorAll(".service-card p");
+        serviceTitles[0].textContent = t.service1Title;
+        serviceTexts[0].textContent = t.service1Text;
+        serviceTitles[1].textContent = t.service2Title;
+        serviceTexts[1].textContent = t.service2Text;
+        serviceTitles[2].textContent = t.service3Title;
+        serviceTexts[2].textContent = t.service3Text;
+        serviceTitles[3].textContent = t.service4Title;
+        serviceTexts[3].textContent = t.service4Text;
+        serviceTitles[4].textContent = t.service5Title;
+        serviceTexts[4].textContent = t.service5Text;
+        serviceTitles[5].textContent = t.service6Title;
+        serviceTexts[5].textContent = t.service6Text;
+
+        // Update testimonials section
+        document.querySelectorAll(".section-badge")[2].textContent =
+          t.testBadge;
+        document.querySelectorAll(".section-title")[2].textContent =
+          t.testTitle;
+        document.querySelectorAll(".section-subtitle")[2].textContent =
+          t.testSub;
+
+        const testTexts = document.querySelectorAll(".testimonial-text");
+        const testAuthors = document.querySelectorAll(".testimonial-author");
+        testTexts[0].textContent = t.test1Text;
+        testAuthors[0].textContent = t.test1Author;
+        testTexts[1].textContent = t.test2Text;
+        testAuthors[1].textContent = t.test2Author;
+        testTexts[2].textContent = t.test3Text;
+        testAuthors[2].textContent = t.test3Author;
+        testTexts[3].textContent = t.test4Text;
+        testAuthors[3].textContent = t.test4Author;
+        testTexts[4].textContent = t.test5Text;
+        testAuthors[4].textContent = t.test5Author;
+        testTexts[5].textContent = t.test6Text;
+        testAuthors[5].textContent = t.test6Author;
+
+        // Update contact section
+        document.querySelectorAll(".section-badge")[3].textContent =
+          t.contactBadge;
+        document.querySelectorAll(".section-title")[3].textContent =
+          t.contactTitle;
+        document.querySelectorAll(".section-subtitle")[3].textContent =
+          t.contactSub;
+
+        // Update footer
+        const footerSections = document.querySelectorAll(".footer-section");
+        footerSections[0].querySelector("p").textContent = t.footerDesc;
+        footerSections[0].querySelectorAll("p")[1].textContent = t.footerExp;
+
+        footerSections[1].querySelector("h3").textContent = t.footerServices;
+        const footerServiceLinks = footerSections[1].querySelectorAll("a");
+        footerServiceLinks[0].textContent = t.footerService1;
+        footerServiceLinks[1].textContent = t.footerService2;
+        footerServiceLinks[2].textContent = t.footerService3;
+        footerServiceLinks[3].textContent = t.footerService4;
+
+        footerSections[2].querySelector("h3").textContent = t.footerLinks;
+        const footerQuickLinks = footerSections[2].querySelectorAll("a");
+        footerQuickLinks[0].textContent = t.footerLink1;
+        footerQuickLinks[1].textContent = t.footerLink2;
+        footerQuickLinks[2].textContent = t.footerLink3;
+        footerQuickLinks[3].textContent = t.footerLink4;
+
+        footerSections[3].querySelector("h3").textContent = t.footerTech;
+
+        document.querySelector(".footer-bottom p").textContent = t.footerCopy;
+      }
+
+      // Function for footer links
+      function scrollToSection(event, selector) {
+        event.preventDefault();
+        const target = document.querySelector(selector);
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }
+
+      // Scroll Progress Bar
+      window.addEventListener("scroll", () => {
+        const scrollProgress = document.getElementById("scrollProgress");
+        const scrollTop =
+          window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const progress = (scrollTop / scrollHeight) * 100;
+        scrollProgress.style.width = progress + "%";
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Header hide on scroll down
+      let lastScroll = 0;
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > lastScroll && currentScroll > 100) {
+          header.style.transform = "translateY(-100%)";
+        } else {
+          header.style.transform = "translateY(0)";
+        }
+        lastScroll = currentScroll;
+      });
+
+      // Animate on scroll
+      const observerOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -80px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(
+          ".service-card, .step, .contact-item, .testimonial-card"
+        )
+        .forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(40px)";
+          el.style.transition = "all 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
+          observer.observe(el);
+        });
+
+      // Counter animation for trust indicators
+      const animateCounter = (element, target) => {
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent = target + (target === 100 ? "%" : "+");
+            clearInterval(timer);
+          } else {
+            element.textContent =
+              Math.floor(current) + (target === 100 ? "%" : "+");
+          }
+        }, 30);
+      };
+
+      const trustObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const numbers = entry.target.querySelectorAll(".trust-number");
+              numbers.forEach((num) => {
+                const text = num.textContent;
+                const value = parseInt(text);
+                if (!isNaN(value)) {
+                  animateCounter(num, value);
+                }
+              });
+              trustObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      const trustSection = document.querySelector(".trust-indicators");
+      if (trustSection) {
+        trustObserver.observe(trustSection);
+      }
+      const scrollToTopBtn = document.getElementById("scrollToTop");
+
+      // Show/hide button based on scroll position
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 300) {
+          scrollToTopBtn.classList.add("show");
+        } else {
+          scrollToTopBtn.classList.remove("show");
+        }
+      });
+
+      // Scroll to top when button is clicked
+      scrollToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>
